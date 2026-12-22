@@ -11,7 +11,7 @@ from pygments.formatters import HtmlFormatter
 ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
 SITE, AUTHOR = "Julian's Thoughts", "Julian"
-NAV = ["Projects", "Opinion", "Archive", "Tags", "Search", "About", "Contact"]
+NAV = ["Projects", "Learning-Notes", "Opinion", "Other", "Archive", "Tags", "Search", "About", "Contact"]
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist"
 esc = html.escape
 
@@ -149,7 +149,7 @@ def build():
         page(p["url"], p["title"],
              f'<article><h1>{esc(p["title"])}</h1><p class="meta">By {esc(p.get("author", AUTHOR))}, '
              f'<time>{p["date"]}</time> {tag_links(p["tags"])}</p>{p["body"]}<p class="qed">∎</p></article>')
-    for section in ("projects", "opinion"):
+    for section in ("projects", "learning-notes", "other", "opinion"):
         page(f"/{section}/", section.title(), f"<h1>{section.title()}</h1>"
              + listing([p for p in posts if p.get("section") == section]))
 

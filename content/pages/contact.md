@@ -1,4 +1,3 @@
 # Contact
 
-- Email: [you@example.com](mailto:you@example.com)
-- GitHub: [username](https://github.com/username)
+- GitHub: [gjul1an](https://github.com/gjul1an)

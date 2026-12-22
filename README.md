@@ -1,9 +1,7 @@
 # Julian's Thoughts
 
-## Deploy
-1. Create a repository named `username.github.io` (your username).
-2. In Settings → Pages, set Source to **GitHub Actions**.
-3. Push these files to `main`.
+source code for [my blog](https://gjul1an.github.io/)
+
 
 ## Preview locally
     pip install -r requirements.txt
