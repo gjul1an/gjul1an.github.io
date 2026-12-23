@@ -149,9 +149,19 @@ def build():
         page(p["url"], p["title"],
              f'<article><h1>{esc(p["title"])}</h1><p class="meta">By {esc(p.get("author", AUTHOR))}, '
              f'<time>{p["date"]}</time> {tag_links(p["tags"])}</p>{p["body"]}<p class="qed">∎</p></article>')
-    for section in ("projects", "learning-notes", "other", "opinion"):
+    for section in ("learning-notes", "other", "opinion"):
         page(f"/{section}/", section.title(), f"<h1>{section.title()}</h1>"
              + listing([p for p in posts if p.get("section") == section]))
+
+    projects = defaultdict(list)
+    for p in posts:
+        if p.get("section") == "projects":
+            projects[p.get("project", "other").lower()].append(p)
+    # False sorts before True, so "other" ends up last
+    groups = sorted(projects.items(), key=lambda item: item[0] == "other")
+    page("/projects/", "Projects", "<h1>Projects</h1>" + "".join(
+        f'<h2 id="{slug(name)}">{esc(name.replace("-", " ").capitalize())}</h2>{listing(ps)}'
+        for name, ps in groups))
 
     years, tags = defaultdict(list), defaultdict(list)
     for p in posts:
