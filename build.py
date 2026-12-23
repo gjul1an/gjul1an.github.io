@@ -247,12 +247,6 @@ def build():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "static", OUT)
 
-    # Append the code highlighting colours to the stylesheet.
-    with open(OUT / "style.css", "a") as css:
-        css.write(
-            HtmlFormatter(style="one-dark").get_style_defs(".highlight")
-        )
-
     posts = load_posts()
     pages = {
         name: md(
