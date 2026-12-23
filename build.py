@@ -162,12 +162,24 @@ def load_posts():
             for t in meta.get("tags", "").split(",")
             if t.strip()
         }
+        
+        body_html = md(body)
+
+        # Count prose only: drop code, outputs, styles and display maths.
+        prose = re.sub(
+            r'<(pre|style)\b.*?</\1>|<div class="arithmatex">.*?</div>',
+            " ", body_html, flags=re.S,
+        )
+        words = len(html.unescape(re.sub(r"<[^>]+>", " ", prose)).split())
+
         posts.append({
             **meta,
             "date": date.fromisoformat(meta["date"]),
             "tags": sorted(tags),
             "url": f"/posts/{path.stem}/",
-            "body": md(body),
+            "body": body_html,
+            "words": words,
+            "minutes": max(1, round(words / 200)),
         })
 
     posts.sort(key=lambda p: p["date"], reverse=True)
@@ -272,6 +284,8 @@ def build():
             f'<article><h1>{esc(p["title"])}</h1>'
             f'<p class="meta">By {esc(p.get("author", AUTHOR))}, '
             f'<time>{p["date"]}</time> {tag_links(p["tags"])}</p>'
+            f'<p class="meta">{p["words"]} words · '
+            f'{p["minutes"]} min read</p>'
             f'{p["body"]}<p class="qed">∎</p></article>',
         )
 
