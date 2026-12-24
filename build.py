@@ -352,7 +352,7 @@ def build():
     page(
         "/404.html",
         "Not found",
-        '<h1>Proof not found</h1><p>This page does not exist. '
+        '<h1>Page not found</h1><p>This page does not exist.'
         '<a href="/">Go to the home page</a>.</p>',
     )
 

@@ -9,6 +9,8 @@ A few days ago I freestyled apple pancakes in the kitchen.
 
 ![An apple pancake with a scoop of vanilla cream on top of it, lying on a plate next to a fork and knife.](/img/apple-pancake-on-plate.jpg)
 
+The batter was enough for about 1.5 - 2 meals/portions.
+
 ### Ingredients:
 
 - for the batter:  
@@ -42,7 +44,7 @@ Serve the pancakes hot with vanilla cream and cinnamon.
 
   
  
- ## Reflection
+## Reflection
 
 They are a bit dense, but have just the right amount of sweetness.  
 Overall they taste great and make for the perfect breakfast.
