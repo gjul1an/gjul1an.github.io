@@ -5,9 +5,7 @@ section: opinion
 tags: coding, AI
 draft: true
 ---
-we always focus on fields where AI has surpassed or is surpassing us humans
-
-so here are some fields where i am superior to ai
+In recent times I've found that many people mainly focus on fields where AI has surpassed or is surpassing us humans. Some people worry that artificial intelligence will take our jobs and render our abilities useless, which is why I decided to collect some fields where I am superior to AI.
 
 ## local
 my model runs locally on my brain and any data entered is stored locally, never sent to any cloud (exception: processed (and carefully selected) data may leave through various communication means such as talking, typing, writing etc.)
