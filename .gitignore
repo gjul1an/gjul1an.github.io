@@ -2,3 +2,6 @@ _site/
 __pycache__/
 .ipynb_checkpoints/
 .obsidian/
+
+anaconda_projects/
+.virtual_documents/
